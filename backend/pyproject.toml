@@ -1,0 +1,38 @@
+[project]
+name = "socratic-tutor-backend"
+version = "0.1.0"
+description = "API for the Socratic AI Tutor"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "pyjwt>=2.15.1",
+    "google-genai>=3.3.0",
+    "pg8000>=1.31,<2",
+    "scikit-learn==1.9.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.50"]        # also used for ollama
+anthropic = ["anthropic>=0.40"]
+rag = [
+    "torch==2.11.0",
+    "transformers>=4.57,<5",
+    # shortcut: the newer NumPy wheel is blocked by Windows Application Control here, retest before raising this pin.
+    "numpy==2.5.2; sys_platform == 'win32' and python_version >= '3.12'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx2",
+    "pgserver>=0.1.4",  # embedded PostgreSQL so tests need no Docker
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

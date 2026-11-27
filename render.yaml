@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: socratic-ai-tutor
+    runtime: python
+    region: oregon
+    plan: free
+    healthCheckPath: /health
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DATABASE_URL
+        sync: false
+      - key: NCERT_ENABLED
+        value: "1"
+      - key: NCERT_EMBEDDING_URL
+        sync: false
+      - key: NCERT_EMBEDDING_API_KEY
+        sync: false
+      - key: NCERT_MODEL_URL
+        sync: false
+      - key: NCERT_MODEL_API_KEY
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true

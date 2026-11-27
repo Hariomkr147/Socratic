@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Environment files
+.env
+
+# Frontend
+node_modules/
+frontend/dist/
+test-results/
+playwright-report/
